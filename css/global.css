@@ -2422,7 +2422,7 @@ body {
   margin-top: 2px;
   cursor: pointer;
 }
-
+ 
 #waitlistMessage {
     margin-top: 20px;
     font-size: 18px;
@@ -2444,7 +2444,9 @@ body {
 .field-error:empty {
   display: none;
 }
-
+ body.menu-open {
+    overflow: hidden !important;
+}
 @media only screen and (min-width: 768px) {
 
     .header-menu .header-cta,
