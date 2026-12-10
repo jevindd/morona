@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/survey",
+      "destination": "/survey/",
+      "permanent": true
+    }
+  ]
+}
