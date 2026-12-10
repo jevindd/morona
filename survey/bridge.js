@@ -4,9 +4,9 @@
  *    is sent, and nothing from the survey goes with it.
  * Fill in the three values below; everything else stays as it is. */
 (() => {
-  const SHEET_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL";          // ends with /exec
-  const HUBSPOT_PORTAL_ID = "PASTE_HUBSPOT_PORTAL_ID";               // the number in the form editor link
-  const HUBSPOT_FORM_ID = "PASTE_HUBSPOT_FORM_ID";                   // the id after /editor/ or /new-editor/
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbw-2OUFLscwc4cV6U1idY3C8RX7RdkSh5qvmZH_IzXLp_PMcCd6CYA66pdQ6nfUNJft/exec";
+  const HUBSPOT_PORTAL_ID = "149641409";
+  const HUBSPOT_FORM_ID = "bbd14102-a58d-4bde-b77a-8d0f7f833bb7";
   const HUBSPOT_HOST = "https://api-eu1.hsforms.com";                // EU data centre account (app-eu1.hubspot.com)
 
   const ready = v => v && !v.startsWith("PASTE_");
