@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3222,7 +3222,7 @@ html[dir=rtl] .ap6 .q6logos.many div::after{left:auto;right:-1px}
 }
 </style>
 <script>
-const LANG=(()=>{ try{ localStorage.removeItem("morona_lang"); const q=new URLSearchParams(location.search).get("lang"); if(q==="ar"||q==="en"){ sessionStorage.setItem("morona_lang",q); return q; } const s=sessionStorage.getItem("morona_lang"); if(s==="ar"||s==="en") return s; }catch(e){} return "en"; })();
+const LANG=(()=>{ try{ localStorage.removeItem("morona_lang"); const q=new URLSearchParams(location.search).get("lang"); if(q==="ar"||q==="en"){ sessionStorage.setItem("morona_lang",q); return q; } const s=sessionStorage.getItem("morona_lang"); if(s==="ar"||s==="en") return s; }catch(e){} return "ar"; })();
 document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
 if(LANG==="ar"){ document.getElementById("cssL").media="not all"; document.getElementById("cssR").media="all"; }
 </script>
@@ -4617,6 +4617,7 @@ function buildSurvey7(){
   $$("#sv7 [data-home]").forEach(b=>b.addEventListener("click",()=>go(1)));
   $("#bk7").addEventListener("click",back7);
   $$("#eaf7 [data-ct]").forEach(b=>b.addEventListener("click",()=>setCt7(b.dataset.ct)));
+  $("#ea7c").addEventListener("input",()=>{ if(SV7.ea.type!=="phone") return; const d=$("#ea7c").value.replace(/\D/g,"").slice(0,10); if($("#ea7c").value!==d) $("#ea7c").value=d; });
   $("#eaf7").addEventListener("submit",e=>{ e.preventDefault(); early7(); });
   const rv=RESUME&&RESUME.sv7;
   try{ const r=(sessionStorage.getItem("morona_rid")||"").split("|"); if(r[0]===SID&&r[1]) SV7.rid=r[1]; if(sessionStorage.getItem("morona_submitted")===SID) SV7.submitted=true; if(sessionStorage.getItem("morona_screened")===SID) SV7.screenedOut=true; if(sessionStorage.getItem("morona_ea")===SID) eaDone7(); }catch(e){}
@@ -4694,15 +4695,15 @@ async function submit7(){ if(SV7.submitted||SV7.sending) return;
 /* ---------- early access: optional, separate request + separate store, no survey identifiers ---------- */
 function setCt7(ct){ SV7.ea.type=ct; const inp=$("#ea7c");
   $$("#eaf7 [data-ct]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ct===ct?"true":"false"));
-  $("#ea7l").textContent=ct==="email"?T("Email address","البريد الإلكتروني"):T("Saudi mobile number","رقم الجوال السعودي");
-  inp.type=ct==="email"?"email":"tel"; inp.inputMode=ct==="email"?"email":"tel"; inp.autocomplete=ct==="email"?"email":"tel"; inp.placeholder=ct==="email"?"name@example.com":"05X XXX XXXX"; inp.value=""; $("#ea7e").textContent=""; inp.removeAttribute("aria-invalid"); }
+  $("#ea7l").textContent=ct==="email"?T("Email address","البريد الإلكتروني"):T("Mobile number","رقم الجوال");
+  inp.type=ct==="email"?"email":"tel"; inp.inputMode=ct==="email"?"email":"numeric"; inp.autocomplete=ct==="email"?"email":"tel"; inp.placeholder=ct==="email"?"name@example.com":"05XXXXXXXX"; inp.maxLength=ct==="email"?254:10; inp.value=""; $("#ea7e").textContent=""; inp.removeAttribute("aria-invalid"); }
 function contact7(type,raw){ const v=String(raw||"").trim();
   if(type==="email"){ const e=v.toLowerCase(); return e.length<=254&&/^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/.test(e)?e:null; }
-  const d=v.replace(/[\s()-]/g,""); return /^\+?\d{8,15}$/.test(d)?d:null; }
+  const d=v.replace(/\D/g,""); return /^\d{10}$/.test(d)?d:null; }
 function eaDone7(){ SV7.ea.done=true; const f=$("#eaf7"), ok=$("#ea7ok"); if(f) f.hidden=true; if(ok) ok.hidden=false; }
 async function early7(){ if(SV7.ea.sending||SV7.ea.done) return; const inp=$("#ea7c"), err=$("#ea7e"), type=SV7.ea.type, contact=contact7(type,inp.value);
   err.textContent=""; inp.removeAttribute("aria-invalid");
-  if(!contact){ err.textContent=type==="email"?T("Enter a valid email address.","أدخل بريدًا إلكترونيًا صحيحًا."):T("Enter a valid mobile number, for example 05X XXX XXXX.","أدخل رقم جوال صحيحًا، مثل 05X XXX XXXX."); inp.setAttribute("aria-invalid","true"); inp.focus(); return; }
+  if(!contact){ err.textContent=type==="email"?T("Enter a valid email address.","أدخل بريدًا إلكترونيًا صحيحًا."):T("Enter a 10-digit mobile number.","أدخل رقم جوال مكوّنًا من 10 أرقام."); inp.setAttribute("aria-invalid","true"); inp.focus(); return; }
   if(!$("#ea7k").checked){ err.textContent=T("Please tick the box so we can contact you.","يُرجى تحديد المربع حتى نتمكن من التواصل معك."); $("#ea7k").focus(); return; }
   const payload={ record_type:"early_access", early_access_version:1, contact, contact_type:type, consent:true, lang:AR?"ar":"en", src:ATTR.src==="launch_verification_do_not_count"?ATTR.src:"" };
   SV7.ea.sending=true; const b=$("#ea7b"); b.disabled=true;
