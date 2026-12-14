@@ -4704,7 +4704,7 @@ function contact7(type,raw){ const v=String(raw||"").trim();
 function eaDone7(){ SV7.ea.done=true; const f=$("#eaf7"), ok=$("#ea7ok"); if(f) f.hidden=true; if(ok) ok.hidden=false; }
 async function early7(){ if(SV7.ea.sending||SV7.ea.done) return; const inp=$("#ea7c"), err=$("#ea7e"), type=SV7.ea.type, contact=contact7(type,inp.value);
   err.textContent=""; inp.removeAttribute("aria-invalid");
-  if(!contact){ err.textContent=type==="email"?T("Enter a valid email address.","أدخل بريدًا إلكترونيًا صحيحًا."):T("Enter a 10-digit mobile number.","أدخل رقم جوال مكوّنًا من 10 أرقام."); inp.setAttribute("aria-invalid","true"); inp.focus(); return; }
+  if(!contact){ err.textContent=type==="email"?T("Enter a valid email address.","أدخل بريدًا إلكترونيًا صحيحًا."):T("Enter a Saudi mobile number starting with 05","أدخل رقم جوال سعودي يبدأ بـ 05"); inp.setAttribute("aria-invalid","true"); inp.focus(); return; }
   if(!$("#ea7k").checked){ err.textContent=T("Please tick the box so we can contact you.","يُرجى تحديد المربع حتى نتمكن من التواصل معك."); $("#ea7k").focus(); return; }
   const payload={ record_type:"early_access", early_access_version:1, contact, contact_type:type, consent:true, lang:AR?"ar":"en", src:ATTR.src==="launch_verification_do_not_count"?ATTR.src:"" };
   SV7.ea.sending=true; const b=$("#ea7b"); b.disabled=true;
