@@ -4474,10 +4474,9 @@ const ICON7={card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d=
   shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
   split:'<rect x="3" y="4.5" width="7" height="15" rx="2"/><rect x="14" y="4.5" width="7" height="15" rx="2"/>',
   mk:'<path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>'};
-let DORDER=(()=>{ try{ let d=sessionStorage.getItem("morona_order"); if(d!=="ai_first"&&d!=="card_first"){ d=Math.random()<.5?"ai_first":"card_first"; sessionStorage.setItem("morona_order",d); } return d; }catch(e){ return Math.random()<.5?"ai_first":"card_first"; } })();
+let DORDER="ai_first";
 /* Card-vs-AI order for the two concept-likelihood questions: random per visit, kept across a language switch */
-const CORDER=(()=>{ const ok=d=>typeof d==="string"&&d.split(",").sort().join(",")==="ai,card", mk=()=>{ const a=["ai","card"]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a.join(","); };
-  try{ let d=sessionStorage.getItem("morona_corder4"); if(!ok(d)){ d=mk(); sessionStorage.setItem("morona_corder4",d); } return d; }catch(e){ return mk(); } })();
+const CORDER="ai,card";
 let RESUME=null; try{ RESUME=JSON.parse(sessionStorage.getItem("morona_resume")||"null"); sessionStorage.removeItem("morona_resume"); }catch(e){}
 const SV7={answers:{},texts:{},t0:0,cur:"intro",hist:[],submitted:false,screenedOut:false,sending:false,qs:[],shownAt:0,skipped:false,ea:{type:"email",done:false,sending:false}};
 const O7=(c,en,ar,sen,sar)=>({c,en,ar,sen,sar});
@@ -4497,7 +4496,7 @@ function defs7(){
     ai:T("If Morona AI became available in the near future, how likely would you be to use it?","إذا أصبح مرونة AI متاحًا خلال الفترة القادمة، فما مدى احتمال أن تستخدمه؟"),
     mk:T("If Morona Marketplace became available in the near future, how likely would you be to use it?","إذا أصبحت منصة مرونة متاحة خلال الفترة القادمة، فما مدى احتمال أن تستخدمها؟")};
   const likely=(k,c)=>({k,type:"scale",concept:c,h:LH[c]});
-  const prod=sh7([O7("ai","Morona AI","مرونة AI"),O7("card","Morona Card","بطاقة مرونة")],"first_try");
+  const prod=[O7("ai","Morona AI","مرونة AI"),O7("card","Morona Card","بطاقة مرونة")];
   const otherIn={label:T("What is it? (optional)","ما هو؟ (اختياري)"),max:120};
   return [
   {k:"intro",type:"intro"},
